@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Riwandi Tandi</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0f172a;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* Navbar */
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(15,23,42,0.8);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h2{
+      font-size:28px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:120px 8%;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-text h4{
+      color:#38bdf8;
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 32px;
+      background:#38bdf8;
+      color:#0f172a;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(56,189,248,0.4);
+    }
+
+    .hero-image{
+      flex:1;
+      min-width:300px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image .circle{
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#38bdf8,#6366f1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:120px;
+      font-weight:700;
+      color:white;
+      box-shadow:0 0 50px rgba(56,189,248,0.4);
+    }
+
+    /* Section */
+    section{
+      padding:100px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    .title p{
+      color:#94a3b8;
+    }
+
+    /* About */
+    .about-content{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:#38bdf8;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#38bdf8;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      line-height:1.7;
+    }
+
+    /* Skills */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-box{
+      background:#1e293b;
+      padding:25px;
+      border-radius:18px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .skill-box:hover{
+      background:#38bdf8;
+      color:#0f172a;
+      transform:translateY(-5px);
+    }
+
+    .skill-box h3{
+      margin-bottom:10px;
+    }
+
+    /* Experience */
+    .timeline{
+      border-left:3px solid #38bdf8;
+      padding-left:30px;
+      display:flex;
+      flex-direction:column;
+      gap:40px;
+    }
+
+    .timeline-item h3{
+      margin-bottom:8px;
+    }
+
+    .timeline-item span{
+      color:#38bdf8;
+      font-size:14px;
+    }
+
+    .timeline-item p{
+      color:#cbd5e1;
+      margin-top:10px;
+      line-height:1.7;
+    }
+
+    /* Achievement */
+    .achievement-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .achievement{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .achievement:hover{
+      transform:scale(1.03);
+      background:#273449;
+    }
+
+    .achievement h1{
+      color:#38bdf8;
+      font-size:42px;
+      margin-bottom:10px;
+    }
+
+    /* Contact */
+    .contact{
+      text-align:center;
+    }
+
+    .contact p{
+      color:#cbd5e1;
+      margin-bottom:30px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      padding:12px 24px;
+      border:1px solid #38bdf8;
+      border-radius:50px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#38bdf8;
+      color:#0f172a;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:768px){
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-image .circle{
+        width:250px;
+        height:250px;
+        font-size:80px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>Riwandi.</h2>
+
+    <ul>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#skills">Skill</a></li>
+      <li><a href="#experience">Pengalaman</a></li>
+      <li><a href="#achievement">Prestasi</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h4>Halo, Saya</h4>
+      <h1>Riwandi Tandi</h1>
+      <p>
+        Mahasiswa kreatif dan inovatif yang memiliki ketertarikan besar dalam
+        dunia desain digital, teknologi, dan pengembangan media kreatif.
+        Berpengalaman dalam membangun konsep visual modern serta aktif
+        dalam berbagai proyek organisasi dan digital branding.
+      </p>
+
+      <a href="#about" class="btn">Lihat Portfolio</a>
+    </div>
+
+    <div class="hero-image">
+      <div class="circle">RT</div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="title">
+      <h2>Tentang Saya</h2>
+      <p>Profil singkat dan informasi pribadi</p>
+    </div>
+
+    <div class="about-content">
+      <div class="card">
+        <h3>Bio</h3>
+        <p>
+          Saya adalah seorang mahasiswa yang aktif dalam bidang teknologi,
+          desain kreatif, dan komunikasi digital. Memiliki kemampuan bekerja
+          dalam tim, berpikir kreatif, serta cepat beradaptasi terhadap
+          perkembangan teknologi modern.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Informasi Pribadi</h3>
+        <p>
+          <strong>Nama:</strong> Riwandi Tandi <br><br>
+          <strong>Jenis Kelamin:</strong> Laki-laki <br><br>
+          <strong>Status:</strong> Mahasiswa <br><br>
+          <strong>Email:</strong> riwandi.portfolio@gmail.com <br><br>
+          <strong>Lokasi:</strong> Makassar, Indonesia
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Visi Karir</h3>
+        <p>
+          Menjadi profesional muda di bidang teknologi kreatif dan digital
+          branding yang mampu menciptakan inovasi modern serta memberikan
+          dampak positif bagi masyarakat melalui karya digital.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="title">
+      <h2>Keahlian</h2>
+      <p>Skill dan kemampuan utama</p>
+    </div>
+
+    <div class="skills">
+      <div class="skill-box">
+        <h3>Web Design</h3>
+        <p>UI/UX modern dan responsive design.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Graphic Design</h3>
+        <p>Membuat desain visual kreatif dan elegan.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Public Speaking</h3>
+        <p>Kemampuan komunikasi dan presentasi.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Content Creator</h3>
+        <p>Mengelola media sosial dan branding digital.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="title">
+      <h2>Pengalaman Kerja</h2>
+      <p>Pengalaman profesional dan organisasi</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>Junior Graphic Designer</h3>
+        <span>2023 - 2024 | Creative Studio Makassar</span>
+        <p>
+          Mendesain berbagai kebutuhan visual digital seperti poster,
+          branding media sosial, dan konsep promosi kreatif untuk UMKM lokal.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Social Media Specialist</h3>
+        <span>2024 - Sekarang | Digital Inspire Agency</span>
+        <p>
+          Mengelola strategi konten media sosial, meningkatkan engagement,
+          serta membangun identitas visual brand secara profesional.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Ketua Divisi Kreatif Organisasi Kampus</h3>
+        <span>2022 - 2025</span>
+        <p>
+          Memimpin tim kreatif dalam pembuatan desain acara, dokumentasi,
+          dan publikasi kegiatan kampus berskala besar.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Achievement -->
+  <section id="achievement">
+    <div class="title">
+      <h2>Pencapaian & Karir</h2>
+      <p>Prestasi dan perkembangan karir</p>
+    </div>
+
+    <div class="achievement-grid">
+
+      <div class="achievement">
+        <h1>15+</h1>
+        <p>Project Desain Digital Selesai</p>
+      </div>
+
+      <div class="achievement">
+        <h1>5</h1>
+        <p>Penghargaan Kreativitas Mahasiswa</p>
+      </div>
+
+      <div class="achievement">
+        <h1>20K</h1>
+        <p>Total Audience Media Sosial</p>
+      </div>
+
+      <div class="achievement">
+        <h1>3</h1>
+        <p>Kolaborasi Brand Lokal</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="title">
+      <h2>Kontak</h2>
+      <p>Hubungi saya melalui media berikut</p>
+    </div>
+
+    <div class="contact">
+      <p>
+        Terbuka untuk kolaborasi, project kreatif, dan pengembangan digital.
+      </p>
+
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Riwandi Tandi - Portfolio Website
+  </footer>
+
+</body>
+</html>
