@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio | Riwandi Tandi</title>
 
+  <!-- Google Fonts & Font Awesome Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     *{
@@ -27,7 +29,7 @@
       color:inherit;
     }
 
-    /* Navbar */
+    /* Navbar styling with glassmorphism */
     nav{
       width:100%;
       position:fixed;
@@ -37,15 +39,18 @@
       display:flex;
       justify-content:space-between;
       align-items:center;
-      background:rgba(15,23,42,0.8);
-      backdrop-filter:blur(10px);
+      background:rgba(15,23,42,0.85);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
       z-index:1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     nav h2{
       font-size:28px;
       font-weight:700;
       color:#38bdf8;
+      letter-spacing: 0.5px;
     }
 
     nav ul{
@@ -56,45 +61,55 @@
 
     nav ul li a{
       font-size:15px;
+      font-weight: 500;
       transition:0.3s;
+      color: #cbd5e1;
     }
 
     nav ul li a:hover{
       color:#38bdf8;
     }
 
-    /* Hero */
+    /* Hero Section */
     .hero{
       min-height:100vh;
       display:flex;
       align-items:center;
       justify-content:space-between;
-      padding:120px 8%;
+      padding:140px 8% 80px 8%;
       gap:50px;
       flex-wrap:wrap;
     }
 
     .hero-text{
-      flex:1;
+      flex:1.2;
       min-width:300px;
     }
 
     .hero-text h4{
       color:#38bdf8;
       font-size:20px;
-      margin-bottom:10px;
+      margin-bottom:12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
     }
 
     .hero-text h1{
-      font-size:60px;
-      line-height:1.1;
+      font-size:56px;
+      line-height:1.15;
       margin-bottom:20px;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero-text p{
       color:#cbd5e1;
       line-height:1.8;
-      margin-bottom:30px;
+      margin-bottom:35px;
+      font-size: 16px;
     }
 
     .btn{
@@ -104,38 +119,159 @@
       color:#0f172a;
       border-radius:50px;
       font-weight:600;
-      transition:0.3s;
+      transition:all 0.3s ease;
+      border: 2px solid transparent;
     }
 
     .btn:hover{
       transform:translateY(-3px);
-      box-shadow:0 10px 20px rgba(56,189,248,0.4);
+      box-shadow:0 10px 25px rgba(56,189,248,0.45);
+      background: transparent;
+      color: #38bdf8;
+      border-color: #38bdf8;
     }
 
+    /* High-quality & interactive profile card */
     .hero-image{
-      flex:1;
+      flex:0.8;
       min-width:300px;
       display:flex;
       justify-content:center;
+      align-items:center;
     }
 
-    .hero-image .circle{
-      width:350px;
-      height:350px;
-      border-radius:50%;
-      background:linear-gradient(135deg,#38bdf8,#6366f1);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:120px;
-      font-weight:700;
-      color:white;
-      box-shadow:0 0 50px rgba(56,189,248,0.4);
+    .profile-card {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Morphing glowing backdrop background */
+    .glow-bg {
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      right: -15px;
+      bottom: -15px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1, #06b6d4);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      filter: blur(25px);
+      opacity: 0.65;
+      animation: morphing 8s infinite alternate ease-in-out;
+      z-index: 1;
+    }
+
+    /* Profile Image circular container */
+    .image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid #1e293b;
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .profile-card:hover .image-wrapper img {
+      transform: scale(1.1) rotate(2deg);
+    }
+
+    /* Redundant fallback dynamic circle if image fails */
+    .profile-fallback {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 110px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: white;
+    }
+
+    /* Interactive "Available for Work" Status Badge */
+    .status-badge {
+      position: absolute;
+      bottom: -8px;
+      background: #1e293b;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 3;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      color: #f8fafc;
+      letter-spacing: 0.5px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #10b981;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: #10b981;
+      border-radius: 50%;
+      animation: pulse 1.6s infinite ease-out;
+      top: 0;
+      left: 0;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    @keyframes morphing {
+      0% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      }
+      50% {
+        border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
+      }
+      100% {
+        border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+      }
     }
 
     /* Section */
     section{
-      padding:100px 8%;
+      padding:110px 8%;
     }
 
     .title{
@@ -145,14 +281,16 @@
 
     .title h2{
       font-size:40px;
-      margin-bottom:10px;
+      margin-bottom:12px;
+      font-weight: 700;
     }
 
     .title p{
       color:#94a3b8;
+      font-size: 16px;
     }
 
-    /* About */
+    /* About Card Grid */
     .about-content{
       display:grid;
       grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
@@ -161,25 +299,28 @@
 
     .card{
       background:#1e293b;
-      padding:30px;
-      border-radius:20px;
-      transition:0.3s;
+      padding:35px;
+      border-radius:24px;
+      transition:all 0.3s ease;
       border:1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     }
 
     .card:hover{
-      transform:translateY(-5px);
+      transform:translateY(-8px);
       border-color:#38bdf8;
+      box-shadow: 0 15px 30px rgba(56,189,248,0.1);
     }
 
     .card h3{
-      margin-bottom:15px;
+      margin-bottom:18px;
       color:#38bdf8;
+      font-size: 22px;
     }
 
     .card p{
       color:#cbd5e1;
-      line-height:1.7;
+      line-height:1.75;
     }
 
     /* Skills */
@@ -191,80 +332,110 @@
 
     .skill-box{
       background:#1e293b;
-      padding:25px;
-      border-radius:18px;
+      padding:30px 25px;
+      border-radius:20px;
       text-align:center;
-      transition:0.3s;
+      transition:all 0.3s ease;
+      border: 1px solid transparent;
     }
 
     .skill-box:hover{
       background:#38bdf8;
       color:#0f172a;
-      transform:translateY(-5px);
+      transform:translateY(-8px);
+      box-shadow: 0 15px 30px rgba(56,189,248,0.25);
     }
 
     .skill-box h3{
-      margin-bottom:10px;
+      margin-bottom:12px;
+      font-size: 20px;
     }
 
     /* Experience */
     .timeline{
       border-left:3px solid #38bdf8;
-      padding-left:30px;
+      padding-left:35px;
       display:flex;
       flex-direction:column;
-      gap:40px;
+      gap:45px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline-item{
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -44.5px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      background: #0f172a;
+      border: 3px solid #38bdf8;
+      border-radius: 50%;
     }
 
     .timeline-item h3{
       margin-bottom:8px;
+      font-size: 20px;
     }
 
     .timeline-item span{
       color:#38bdf8;
       font-size:14px;
+      font-weight: 500;
     }
 
     .timeline-item p{
       color:#cbd5e1;
-      margin-top:10px;
-      line-height:1.7;
+      margin-top:12px;
+      line-height:1.75;
     }
 
     /* Achievement */
     .achievement-grid{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
       gap:25px;
     }
 
     .achievement{
       background:#1e293b;
-      padding:30px;
-      border-radius:20px;
+      padding:35px 25px;
+      border-radius:24px;
       text-align:center;
-      transition:0.3s;
+      transition:all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.03);
     }
 
     .achievement:hover{
-      transform:scale(1.03);
-      background:#273449;
+      transform:scale(1.05);
+      background:#24334a;
+      border-color: rgba(56,189,248,0.2);
     }
 
     .achievement h1{
       color:#38bdf8;
-      font-size:42px;
-      margin-bottom:10px;
+      font-size:46px;
+      margin-bottom:12px;
+      font-weight: 700;
     }
 
     /* Contact */
     .contact{
       text-align:center;
+      max-width: 600px;
+      margin: 0 auto;
     }
 
     .contact p{
       color:#cbd5e1;
-      margin-bottom:30px;
+      margin-bottom:35px;
+      font-size: 17px;
+      line-height: 1.8;
     }
 
     .socials{
@@ -275,27 +446,34 @@
     }
 
     .socials a{
-      padding:12px 24px;
+      padding:14px 28px;
       border:1px solid #38bdf8;
       border-radius:50px;
-      transition:0.3s;
+      font-weight: 500;
+      transition:all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap:10px;
     }
 
     .socials a:hover{
       background:#38bdf8;
       color:#0f172a;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(56,189,248,0.3);
     }
 
     footer{
       text-align:center;
-      padding:30px;
+      padding:35px;
       color:#94a3b8;
-      border-top:1px solid rgba(255,255,255,0.08);
+      border-top:1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
     }
 
     @media(max-width:768px){
-      .hero-text h1{
-        font-size:42px;
+      nav{
+        padding: 15px 5%;
       }
 
       nav ul{
@@ -304,12 +482,24 @@
 
       .hero{
         text-align:center;
+        padding-top: 120px;
       }
 
-      .hero-image .circle{
-        width:250px;
-        height:250px;
-        font-size:80px;
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      .hero-image{
+        margin-top: 20px;
+      }
+
+      .profile-card {
+        width: 270px;
+        height: 270px;
+      }
+
+      section{
+        padding: 80px 5%;
       }
     }
   </style>
@@ -341,11 +531,32 @@
         dalam berbagai proyek organisasi dan digital branding.
       </p>
 
-      <a href="#about" class="btn">Lihat Portfolio</a>
+      <a href="#about" class="btn"><i class="fa-solid fa-folder-open"></i> Lihat Portfolio</a>
     </div>
 
+    <!-- Interactive Hero Photo Section -->
     <div class="hero-image">
-      <div class="circle">RT</div>
+      <div class="profile-card">
+        <!-- Abstract morphing glowing backplate -->
+        <div class="glow-bg"></div>
+        
+        <!-- Frame container with real profile image -->
+        <div class="image-wrapper">
+          <img 
+            src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?auto=format&fit=crop&q=80&w=600" 
+            alt="Foto Riwandi Tandi - Pemuda Indonesia" 
+            id="profile-pic"
+            onerror="imageFallback()"
+          >
+          <div class="profile-fallback" id="profile-fallback">RT</div>
+        </div>
+        
+        <!-- Live status badge -->
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          Tersedia untuk Project
+        </div>
+      </div>
     </div>
   </section>
 
@@ -358,7 +569,7 @@
 
     <div class="about-content">
       <div class="card">
-        <h3>Bio</h3>
+        <h3><i class="fa-solid fa-user-tie"></i> Bio</h3>
         <p>
           Saya adalah seorang mahasiswa yang aktif dalam bidang teknologi,
           desain kreatif, dan komunikasi digital. Memiliki kemampuan bekerja
@@ -368,18 +579,18 @@
       </div>
 
       <div class="card">
-        <h3>Informasi Pribadi</h3>
-        <p>
-          <strong>Nama:</strong> Riwandi Tandi <br><br>
-          <strong>Jenis Kelamin:</strong> Laki-laki <br><br>
-          <strong>Status:</strong> Mahasiswa <br><br>
-          <strong>Email:</strong> riwandi.portfolio@gmail.com <br><br>
+        <h3><i class="fa-solid fa-address-card"></i> Informasi Pribadi</h3>
+        <p style="line-height: 1.9;">
+          <strong>Nama:</strong> Riwandi Tandi <br>
+          <strong>Jenis Kelamin:</strong> Laki-laki <br>
+          <strong>Status:</strong> Mahasiswa <br>
+          <strong>Email:</strong> riwandi.portfolio@gmail.com <br>
           <strong>Lokasi:</strong> Makassar, Indonesia
         </p>
       </div>
 
       <div class="card">
-        <h3>Visi Karir</h3>
+        <h3><i class="fa-solid fa-bullseye"></i> Visi Karir</h3>
         <p>
           Menjadi profesional muda di bidang teknologi kreatif dan digital
           branding yang mampu menciptakan inovasi modern serta memberikan
@@ -398,23 +609,27 @@
 
     <div class="skills">
       <div class="skill-box">
+        <h3 style="color:#38bdf8;"><i class="fa-solid fa-laptop-code"></i></h3>
         <h3>Web Design</h3>
-        <p>UI/UX modern dan responsive design.</p>
+        <p style="font-size: 14px; opacity: 0.8; margin-top: 5px;">UI/UX modern dan responsive design.</p>
       </div>
 
       <div class="skill-box">
+        <h3 style="color:#38bdf8;"><i class="fa-solid fa-palette"></i></h3>
         <h3>Graphic Design</h3>
-        <p>Membuat desain visual kreatif dan elegan.</p>
+        <p style="font-size: 14px; opacity: 0.8; margin-top: 5px;">Membuat desain visual kreatif dan elegan.</p>
       </div>
 
       <div class="skill-box">
+        <h3 style="color:#38bdf8;"><i class="fa-solid fa-comments"></i></h3>
         <h3>Public Speaking</h3>
-        <p>Kemampuan komunikasi dan presentasi.</p>
+        <p style="font-size: 14px; opacity: 0.8; margin-top: 5px;">Kemampuan komunikasi dan presentasi.</p>
       </div>
 
       <div class="skill-box">
+        <h3 style="color:#38bdf8;"><i class="fa-solid fa-photo-film"></i></h3>
         <h3>Content Creator</h3>
-        <p>Mengelola media sosial dan branding digital.</p>
+        <p style="font-size: 14px; opacity: 0.8; margin-top: 5px;">Mengelola media sosial dan branding digital.</p>
       </div>
     </div>
   </section>
@@ -477,6 +692,7 @@
         <p>Penghargaan Kreativitas Mahasiswa</p>
       </div>
 
+      <div class="achievement-grid"></div> <!-- grid helper -->
       <div class="achievement">
         <h1>20K</h1>
         <p>Total Audience Media Sosial</p>
@@ -503,10 +719,10 @@
       </p>
 
       <div class="socials">
-        <a href="#">Instagram</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">GitHub</a>
-        <a href="#">Email</a>
+        <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        <a href="#"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a href="mailto:riwandi.portfolio@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
       </div>
     </div>
   </section>
@@ -515,6 +731,20 @@
   <footer>
     © 2026 Riwandi Tandi - Portfolio Website
   </footer>
+
+  <script>
+    // Robust image handler logic
+    function imageFallback() {
+      const pic = document.getElementById('profile-pic');
+      const fallback = document.getElementById('profile-fallback');
+      if (pic) {
+        pic.style.display = 'none';
+      }
+      if (fallback) {
+        fallback.style.display = 'flex';
+      }
+    }
+  </script>
 
 </body>
 </html>
